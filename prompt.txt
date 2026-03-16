@@ -1,0 +1,207 @@
+### custom-nav-controls.vue
+
+template
+  div class=nav-controls-shell
+    Zoom 
+  div
+template
+package.json
+
+{
+  name openclaw-gov-slidev-demo,
+  private true,
+  type module,
+  scripts {
+    dev node .node_modules@slidevclibinslidev.mjs --open false,
+    build node .node_modules@slidevclibinslidev.mjs build,
+    export node .node_modules@slidevclibinslidev.mjs export
+  },
+  dependencies {
+    @slidevcli ^52.14.1,
+    @slidevtheme-seriph ^0.25.0,
+    react ^19.2.0,
+    react-dom ^19.2.0,
+    slidev-addon-react ^1.1.3,
+    slidev-component-zoom ^1.1.0
+  }
+}
+
+### slides.md
+
+---
+theme seriph
+title openclaw在政务领域的应用场景
+titleTemplate '%s'
+info 
+  一个精简但完整展示 Slidev 能力的政务演示 demo。
+addons
+  - slidev-addon-react
+  - slidev-component-zoom
+class text-slate-900
+transition slide-left
+mdc true
+drawings
+  persist false
+fonts
+  sans Noto Sans SC
+  serif Noto Serif SC
+  mono IBM Plex Mono
+---
+
+div class=hero-shell
+  div class=hero-griddiv
+  div class=eyebrowOpenClaw x 政务智能体div
+  h1 class=hero-titleopenclaw在政务领域的应用场景h1
+  p class=hero-subtitle
+    用一个可启动的 Slidev demo，展示导航、动效、流程图、React 高级组件，以及从全局业务地图到局部场景的聚焦能力。
+  p
+
+  div class=hero-actions
+    Link to=agenda title=进入目录 class=action-pill primary 
+    Link to=capability-map title=跳到业务地图 class=action-pill 
+    Link to=react-cockpit title=查看 React 驾驶舱 class=action-pill 
+  div
+
+  div class=hero-footer
+    span适合 5~8 分钟方案演示span
+    spanSlideCurrentNo   SlidesTotal span
+  div
+div
+
+---
+layout statement
+routeAlias agenda
+transition fade
+---
+
+# 演示导航
+
+div class=agenda-shell
+  div class=agenda-copy
+    p class=section-kicker本页展示 Slidev 的导航能力p
+    p class=muted支持目录、页内跳转、别名导航，以及底部缩放控件。p
+    div class=quick-links
+      Link to=scene-overview title=01 场景概览 class=quick-link 
+      Link to=gov-flow title=02 流程图 class=quick-link 
+      Link to=react-cockpit title=03 React 高级效果 class=quick-link 
+      Link to=capability-map title=04 全局到局部 class=quick-link 
+    div
+  div
+  div class=agenda-toc panel-card soft
+    Toc minDepth=1 maxDepth=1 
+  div
+div
+
+---
+layout default
+routeAlias scene-overview
+---
+
+# 典型应用场景
+
+div class=grid grid-cols-2 gap-5 mt-8
+  div
+    v-motion
+    initial={ x -60, opacity 0 }
+    enter={ x 0, opacity 1, transition { duration 500 } }
+    class=panel-card warm
+  
+    div class=card-tag咨询办理div
+    h3政策问答与 12345 分流h3
+    p自动理解诉求、匹配政策条款、生成标准答复草案。p
+  div
+
+  div
+    v-motion
+    initial={ x 60, opacity 0 }
+    enter={ x 0, opacity 1, transition { duration 500, delay 100 } }
+    class=panel-card cool
+  
+    div class=card-tag审批协同div
+    h3材料预审与要点抽取h3
+    p对申请材料进行缺漏识别，减少人工反复沟通。p
+  div
+
+  div v-click class=panel-card olive
+    div class=card-tag监管预警div
+    h3风险信号联动h3
+    p整合投诉、舆情、执法记录，提前发现异常趋势。p
+  div
+
+  div v-click class=panel-card ink
+    div class=card-tag内部办公div
+    h3公文助手与知识检索h3
+    p在授权边界内进行拟稿、摘要、归档与知识问答。p
+  div
+div
+
+v-click
+
+div class=bottom-note mt-6
+  核心价值：更快响应、更稳合规、更可追溯。
+div
+
+v-click
+
+---
+layout center
+routeAlias gov-flow
+---
+
+# 从诉求到办结的协同流程
+
+```mermaid {scale 0.9}
+flowchart LR
+    A[群众提问诉求] -- B[OpenClaw意图识别]
+    B -- C{场景分流}
+    C --政策咨询 D[知识库检索]
+    C --事项办理 E[材料核验]
+    C --风险预警 F[多源信号聚合]
+    D -- G[答复草案]
+    E -- H[预审意见]
+    F -- I[处置建议]
+    G -- J[人工复核]
+    H -- J
+    I -- J
+    J -- K[正式反馈与留痕]
+```
+
+div class=flow-caption
+  span流程图能力span
+  span人机协同闭环span
+  span全程保留复核节点span
+div
+
+---
+layout default
+routeAlias react-cockpit
+---
+
+# React 驾驶舱
+
+div class=flex items-start gap-6 mt-6
+  div class=w-85
+    p class=section-kicker本页通过 codeslidev-addon-reactcode 挂载 React 组件p
+    h2 class=mt-2用 Hooks 做交互式场景沙盘h2
+    div class=mt-4 grid gap-3
+      div v-click class=panel-card soft实时切换咨询、审批、监管模式div
+      div v-click class=panel-card soft通过状态驱动评分环、趋势柱和事件流div
+      div v-click class=panel-card soft展示适合在 Slidev 中嵌入的高级组件能力div
+    div
+  div
+  div class=flex-1
+    React is=GovernanceCockpit 
+  div
+div
+
+---
+layout default
+routeAlias capability-map
+transition view-transition
+comark true
+---
+
+# 政务能力全景图
+
+div class=map-toolbar
+  span class=section-kicker插件演示：使用底部导航栏的 Z
